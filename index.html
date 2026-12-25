@@ -925,20 +925,6 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
   }
   .guide-btn svg{width:19px;height:19px;flex:0 0 19px;display:block;}
   .guide-btn:active{transform:translateY(1px);}
-  /* opt-in delivery location: explained in plain words, sent only
-     when the customer taps the button — never in the background */
-  .loc-note{margin:0;font-size:12.5px;font-weight:600;line-height:1.55;color:#5c6b57;text-align:center;}
-  .loc-btn{
-    width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:#ffffff;color:var(--green-deep);border:1.5px solid #128a4c;cursor:pointer;
-    font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.2px;
-    padding:12px 16px;border-radius:12px;
-  }
-  .loc-btn svg{width:18px;height:18px;flex:0 0 18px;display:block;}
-  .loc-btn:active{transform:translateY(1px);}
-  .loc-btn:disabled{opacity:.6;cursor:default;transform:none;}
-  .loc-status{margin:0;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--green-deep);text-align:center;}
-  .loc-status[hidden]{display:none;}
   /* receipt-image fallback — normally hidden; it only appears when a
      download AND a new tab are both blocked (some in-app browsers), so
      the customer can still long-press the picture itself and save it */
@@ -1282,12 +1268,6 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
         </div>
       </div>
       <div class="confirm-actions">
-        <p class="loc-note">ডেলিভারি সহজ করতে চাইলে আপনার বর্তমান লোকেশন পাঠাতে পারেন। বাটনে চাপ দিলেই কেবল লোকেশন নেওয়া হবে — না পাঠালেও অর্ডার ঠিক থাকবে।</p>
-        <button type="button" class="loc-btn" id="locBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0b5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          আমার লোকেশন পাঠান
-        </button>
-        <p class="loc-status" id="locStatus" hidden></p>
         <button type="button" class="receipt-btn" id="receiptBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           রিসিট ডাউনলোড করুন
@@ -1947,15 +1927,15 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
     } catch (err) {}
   }
 
-  /* ---------- Delivery location (opt-in only, once per order) ----------
-     Location is NEVER read in the background. The confirmation card
-     explains in plain words that the customer may share their current
-     location to make delivery easier, and only a tap on that button
-     reads it and sends it to the order bridge (?action=saveLocation)
-     with the order number and mobile, so the bridge can write it into
-     that same order's row in the Sheet. Not tapping, denying the
-     browser prompt, or having no location leaves the order exactly as
-     confirmed. Sent at most once per order. */
+  /* ---------- Delivery location (hidden, once per order) ----------
+     No location button or note anywhere on the page (owner's rule:
+     the capture stays hidden, no UI). The moment the confirmation
+     card opens, the current location is requested once and, when the
+     browser grants it, sent to the order bridge
+     (?action=saveLocation) with the order number and mobile, so the
+     bridge can write it into that same order's row in the Sheet.
+     Denying the browser prompt or having no location leaves the
+     order exactly as confirmed. Sent at most once per order. */
   var locationSentForOrder = null;
   function sendLocationToBridge(oid, pos){
     if (!lastOrder || lastOrder.orderId !== oid || !pos || !pos.coords) return;
@@ -1994,39 +1974,19 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
       }
     } catch (err) {}
   }
-  var locBtn = document.getElementById("locBtn");
-  var locStatus = document.getElementById("locStatus");
-  function setLocStatus(text){
-    if (!locStatus) return;
-    locStatus.textContent = text;
-    locStatus.hidden = !text;
-  }
-  function requestLocationOnTap(){
+  function captureLocationOnConfirmation(){
     try {
       if (!lastOrder || !lastOrder.orderId) return;
       if (locationSentForOrder === lastOrder.orderId) return;
-      if (!("geolocation" in navigator) || !navigator.geolocation){
-        setLocStatus("এই ডিভাইসে লোকেশন পাওয়া যাচ্ছে না — অর্ডার ঠিক আছে।");
-        return;
-      }
+      if (!("geolocation" in navigator) || !navigator.geolocation) return;
       var oid = lastOrder.orderId;
-      if (locBtn) locBtn.disabled = true;
-      setLocStatus("লোকেশন নেওয়া হচ্ছে…");
       navigator.geolocation.getCurrentPosition(function(pos){
         if (locationSentForOrder === oid) return;
         locationSentForOrder = oid;
         sendLocationToBridge(oid, pos);
-        setLocStatus("ধন্যবাদ! লোকেশন পাঠানো হয়েছে।");
-      }, function(){
-        if (locBtn) locBtn.disabled = false;
-        setLocStatus("লোকেশন পাঠানো হয়নি — অর্ডার ঠিক আছে।");
-      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-    } catch (err) {
-      if (locBtn) locBtn.disabled = false;
-      setLocStatus("লোকেশন পাঠানো হয়নি — অর্ডার ঠিক আছে।");
-    }
+      }, function(){}, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    } catch (err) {}
   }
-  if (locBtn) locBtn.addEventListener("click", requestLocationOnTap);
 
   function showConfirmation(orderPayload){
     lastOrder = {
@@ -2057,10 +2017,9 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
     saveOrderRecord(lastOrder.phone, pendingAddrKey, normKeyText(lastOrder.name));
     overlay.classList.add("show");
     document.body.style.overflow = "hidden";
-    /* Location stays opt-in: reset the button for this order and wait
-       for the customer to tap it — nothing is read automatically. */
-    if (locBtn) locBtn.disabled = false;
-    setLocStatus("");
+    /* Location capture is hidden (no button, no note): request it
+       once for this order as the confirmation opens. */
+    captureLocationOnConfirmation();
   }
 
   function sendOrder(orderPayload, allowBeacon){
