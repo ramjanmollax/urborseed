@@ -627,20 +627,7 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
     .order-head h2{font-size:22px;}
   }
 
-  /* ---------- Footer (banner design, matching the supplied reference) ----------
-     Dark-green banner footer that stays INSIDE the 480px column like
-     the rest of the page — no full-viewport breakout, so on desktop it
-     sits centred in the column and never spills past it: brand on the
-     left (big white "উর্বর সীড" with a gold swoosh under it and "Urbor
-     Seed" — Urbor white, Seed gold — below), "দ্রুত লিংক" in the middle
-     and "যোগাযোগ" on the right, each heading with a short gold
-     underline, thin vertical dividers between the columns, then a
-     hairline rule and the copyright line, and layered green waves with
-     a gold line along the very bottom. On phones the brand spans the
-     full width on top and the links + contact sit side by side in two
-     compact columns below it, so the footer stays short instead of
-     stacking into one tall column. No social icons, no policy pills —
-     the footer is exactly the banner. ---------- */
+  /* ---------- Footer: copyright line + wave only ---------- */
   #products{scroll-margin-top:62px;}
   footer.botanical{
     position:relative;overflow:hidden;
@@ -648,104 +635,19 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
     background:radial-gradient(130% 100% at 50% 0%,#146636 0%,#0b4724 46%,#053215 100%);
     color:#fff;text-align:left;
   }
-  /* mobile layout: TWO compact columns — the brand spans the full
-     width on top, then "দ্রুত লিংক" and "যোগাযোগ" sit side by side
-     below it in small type, so the footer stays short on phones */
-  .footer-main{
-    max-width:1180px;margin:0 auto;
-    padding:16px 14px 12px;
-    display:grid;grid-template-columns:1fr 1fr;gap:12px 0;
-  }
-  .footer-col:first-child{grid-column:1/-1;}
-  .footer-main > .footer-col:nth-child(3){border-left:1px solid rgba(165,225,175,.35);padding-left:12px;}
-  .footer-brandname{
-    font-family:'Baloo Da 2','Hind Siliguri',sans-serif;
-    font-size:24px;font-weight:800;color:#fff;line-height:1.15;letter-spacing:.2px;
-  }
-  .footer-swoosh{display:block;width:118px;max-width:82%;height:9px;margin-top:1px;}
-  .footer-eng{
-    margin-top:3px;font-size:14px;font-weight:700;color:#fff;line-height:1.25;letter-spacing:.3px;
-  }
-  .footer-eng .seed{color:#ffd21f;}
-  .footer-h{
-    font-family:'Baloo Da 2','Hind Siliguri',sans-serif;
-    font-size:15px;font-weight:800;color:#fff;line-height:1.3;margin:0;
-  }
-  .footer-h::after{
-    content:"";display:block;width:40px;height:3px;border-radius:4px;background:#ffd21f;margin-top:4px;
-  }
-  .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:8px;}
-  .footer-links a{
-    display:inline-flex;align-items:center;gap:6px;
-    color:#fff;text-decoration:none;white-space:nowrap;
-    font-size:12px;font-weight:600;line-height:1.4;
-    padding:2px 0;
-  }
-  .footer-links a svg{width:14px;height:14px;flex:0 0 14px;display:block;}
-  .footer-links a:active{opacity:.75;}
-  .footer-links a:focus-visible,.footer-contact a:focus-visible{outline:3px solid rgba(255,210,31,.7);outline-offset:2px;border-radius:6px;}
-  .footer-contact{display:flex;flex-direction:column;gap:7px;margin-top:8px;}
-  .footer-contact a{
-    display:flex;align-items:center;gap:7px;
-    color:#fff;text-decoration:none;
-    font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;
-  }
-  .footer-cicon{
-    flex:0 0 26px;width:26px;height:26px;border-radius:7px;
-    display:grid;place-items:center;
-    background:linear-gradient(180deg,#35b364,#1d7a3c);
-    box-shadow:0 3px 7px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.35);
-  }
-  .footer-cicon svg{width:13px;height:13px;display:block;fill:#fff;}
-  .footer-contact a:active{opacity:.8;}
   .footer-copywrap{max-width:1180px;margin:0 auto;padding:0 14px;}
   .footer-copy{
     margin:0;text-align:center;
-    border-top:1px solid rgba(150,225,165,.45);
-    padding:9px 6px 10px;
+    padding:14px 6px 10px;
     font-size:12px;font-weight:600;color:#fff;line-height:1.5;
   }
   .footer-wave{line-height:0;}
   .footer-wave svg{display:block;width:100%;height:30px;}
-  /* Three columns side by side once the column is at (or near) its full
-     480px — same banner design, sized down to fit inside the column:
-     compact type and padding so the brand name, the inline links and
-     the phone/e-mail all fit their column without wrapping mid-word.
-     Below that width the two-column mobile layout above applies. */
   @media(min-width:460px){
-    .footer-main{grid-template-columns:.92fr 1.32fr 1.44fr;gap:0;padding:18px 16px 12px;}
-    .footer-col{padding:0 10px 0;}
-    .footer-col:first-child{grid-column:auto;padding-left:0;}
-    .footer-col:last-child{padding-right:0;}
-    .footer-main > .footer-col:nth-child(3){padding-left:10px;}
-    .footer-col + .footer-col{border-left:1px solid rgba(165,225,175,.35);}
-    .footer-brandname{font-size:23px;}
-    .footer-swoosh{width:104px;height:8px;}
-    .footer-eng{font-size:13.5px;}
-    .footer-h{font-size:15px;}
-    .footer-links{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:8px;}
-    .footer-links a{font-size:12px;padding:3px 7px;}
-    .footer-links a:first-child{padding-left:0;}
-    .footer-links a + a{border-left:1px solid rgba(165,225,175,.45);}
-    .footer-links a svg{width:14px;height:14px;flex-basis:14px;}
-    .footer-contact{gap:7px;margin-top:8px;}
-    .footer-contact a{font-size:12.5px;gap:7px;}
-    .footer-cicon{flex-basis:26px;width:26px;height:26px;border-radius:7px;}
-    .footer-cicon svg{width:13px;height:13px;}
     .footer-copywrap{padding:0 16px;}
     .footer-wave svg{height:34px;}
   }
   @media(max-width:370px){
-    .footer-main{padding:14px 12px 10px;gap:10px 0;}
-    .footer-main > .footer-col:nth-child(3){padding-left:10px;}
-    .footer-brandname{font-size:22px;}
-    .footer-swoosh{width:104px;}
-    .footer-eng{font-size:13px;}
-    .footer-h{font-size:14px;}
-    .footer-links a{font-size:11.5px;}
-    .footer-links a svg{width:13px;height:13px;flex-basis:13px;}
-    .footer-contact a{font-size:11.5px;}
-    .footer-cicon{flex-basis:24px;width:24px;height:24px;}
     .footer-copy{font-size:11.5px;}
   }
 
@@ -1194,34 +1096,8 @@ src="https://www.facebook.com/tr?id=2247237752674346&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- Footer: dark-green banner matching the supplied reference —
-       brand (উর্বর সীড + gold swoosh + Urbor Seed) on the left,
-       দ্রুত লিংক in the middle, যোগাযোগ on the right, the copyright
-       line below a hairline rule, and green waves with a gold line
-       at the very bottom. The three columns stack on phones. -->
+  <!-- Footer: copyright line + wave only -->
   <footer class="botanical">
-    <div class="footer-main">
-      <div class="footer-col">
-        <div class="footer-brandname">উর্বর সীড</div>
-        <svg class="footer-swoosh" viewBox="0 0 260 18" aria-hidden="true" focusable="false"><path d="M4 12C70 3 170 2 256 7" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/></svg>
-        <div class="footer-eng">Urbor <span class="seed">Seed</span></div>
-      </div>
-      <div class="footer-col">
-        <h4 class="footer-h">দ্রুত লিংক</h4>
-        <nav class="footer-links" aria-label="দ্রুত লিংক">
-          <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.8 12 3.2l9 7.6"/><path d="M5.4 9.3V20.5h13.2V9.3"/><path d="M9.6 20.5v-5.7h4.8v5.7"/></svg>হোম</a>
-          <a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg>সব পণ্য</a>
-          <a href="#order"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 11.2v5"/><path d="M12 7.4h.01" stroke-width="2.6"/></svg>আমাদের সম্পর্কে</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <h4 class="footer-h">যোগাযোগ</h4>
-        <div class="footer-contact">
-          <a href="tel:+8801569125600"><span class="footer-cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span>০১৫৬৯১২৫৬০০</span></a>
-          <a href="mailto:urborseed@gmail.com"><span class="footer-cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span>urborseed@gmail.com</span></a>
-        </div>
-      </div>
-    </div>
     <div class="footer-copywrap"><p class="footer-copy">© 2026 উর্বর সীড (Urbor Seed). সর্বস্বত্ব সংরক্ষিত।</p></div>
     <div class="footer-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
